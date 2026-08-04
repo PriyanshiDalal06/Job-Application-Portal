@@ -1,9 +1,6 @@
 # Backend Job Portal & Application API
 # Job Application Portal API
 
-## 🌐 Live API URL
-`https://job-application-portal-1c13.onrender.com`
-
 A RESTful backend service built with **Node.js**, **Express**, and **MongoDB**. This API handles user authentication, job posting management, and resume submissions using **Multer**.
 
 ---
