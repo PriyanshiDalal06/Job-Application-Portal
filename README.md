@@ -1,4 +1,4 @@
-# Backend Job Portal & Application API
+
 # Job Application Portal API
 ## 🌐 Live API URL
 `https://job-application-portal-1c13.onrender.com`
@@ -41,8 +41,10 @@ A RESTful backend service built with **Node.js**, **Express**, and **MongoDB**. 
 =>Git
 
 2.Clone the repository
+```bash
 git clone https://github.com/PriyanshiDalal06/Job-Application-Portal.git
 cd Job-Application-Portal
+```
 
 3.Install Dependencies
 npm install
@@ -68,6 +70,7 @@ Request Body:
   "email": "alex@example.com",
   "password": "Password123!"
 }
+```
 Response (201 Created):
 ```json
 {
@@ -75,6 +78,7 @@ Response (201 Created):
   "message": "User registered successfully",
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkXVCJ9..."
 }
+```
 
 POST /api/auth/login
 Authenticates a user and returns a JWT token.
@@ -87,6 +91,7 @@ Request Body:
   "email": "alex@example.com",
   "password": "Password123!"
 }
+```
 Response (200 OK):
 ```json
 {
@@ -98,6 +103,7 @@ Response (200 OK):
     "email": "alex@example.com"
   }
 }
+```
 2. Job Listing Routes
 GET /api/jobs
 Fetches all available job listings.
@@ -117,6 +123,7 @@ Response (200 OK):
     "createdAt": "2026-04-10T12:00:00.000Z"
   }
 ]
+```
 POST /api/jobs
 Creates a new job posting (Protected Route).
 
@@ -135,6 +142,7 @@ Request Body:
   "description": "Building RESTful microservices using Node.js and Express.",
   "salary": "$80,000 - $100,000"
 }
+```
 Response (201 Created):
 ```json
 {
@@ -150,6 +158,7 @@ Response (201 Created):
     "createdAt": "2026-04-10T12:00:00.000Z"
   }
 }
+```
 3. Job Application Routes
 POST /api/applications/apply
 Submits a job application along with a resume document (PDF/Word). (Protected Route).
@@ -167,6 +176,7 @@ resume     File       [Select PDF/DOC File]
 Response (201 Created):
 ```json
 {
+
   "success": true,
   "message": "Application submitted successfully",
   "application": {
@@ -177,14 +187,14 @@ Response (201 Created):
     "submittedAt": "2026-04-10T12:30:00.000Z"
   }
 }
-GET /api/applications/my-applications
-"View submitted applications" Endpoint
+```
+
 #### `GET /api/applications/my-applications`
-Retrieve all applications submitted by the logged-in user *(Protected Route)*.
+Retrieve all applications submitted by the logged-in user
 
 * **Headers:** `Authorization: Bearer <YOUR_JWT_TOKEN>`
 * **Response (200 OK):**
-  ```json
+```json
   [
     {
       "_id": "60d5ec49f1a2c82d88c2e1b1",
@@ -197,6 +207,7 @@ Retrieve all applications submitted by the logged-in user *(Protected Route)*.
       "submittedAt": "2026-04-10T12:30:00.000Z"
     }
   ]
+  ```
 
 ## Postman Collection
 A pre-configured Postman Collection is provided inside the project:
