@@ -59,12 +59,14 @@ Registers a new user account.
 
 Headers: Content-Type: application/json
 Request Body:
+```json
 {
   "name": "Alex Johnson",
   "email": "alex@example.com",
   "password": "Password123!"
 }
 Response (201 Created):
+```json
 {
   "success": true,
   "message": "User registered successfully",
@@ -77,11 +79,13 @@ Authenticates a user and returns a JWT token.
 Headers: Content-Type: application/json
 
 Request Body:
+```json
 {
   "email": "alex@example.com",
   "password": "Password123!"
 }
 Response (200 OK):
+```json
 {
   "success": true,
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkXVCJ9...",
@@ -98,6 +102,7 @@ Fetches all available job listings.
 Headers: None
 
 Response (200 OK):
+```json
 [
   {
     "_id": "6a70c710db655c471979cb47",
@@ -119,6 +124,7 @@ Content-Type: application/json
 Authorization: Bearer <YOUR_JWT_TOKEN>
 
 Request Body:
+```json
 {
   "title": "Backend Node.js Developer",
   "company": "Tech Corp",
@@ -127,6 +133,7 @@ Request Body:
   "salary": "$80,000 - $100,000"
 }
 Response (201 Created):
+```json
 {
   "success": true,
   "message": "Job created successfully",
@@ -155,6 +162,7 @@ Key        Type       Value
 jobID      Text       <YOUR_ID_VALUE>
 resume     File       [Select PDF/DOC File]
 Response (201 Created):
+```json
 {
   "success": true,
   "message": "Application submitted successfully",
@@ -166,6 +174,26 @@ Response (201 Created):
     "submittedAt": "2026-04-10T12:30:00.000Z"
   }
 }
+GET /api/applications/my-applications
+"View submitted applications" Endpoint
+#### `GET /api/applications/my-applications`
+Retrieve all applications submitted by the logged-in user *(Protected Route)*.
+
+* **Headers:** `Authorization: Bearer <YOUR_JWT_TOKEN>`
+* **Response (200 OK):**
+  ```json
+  [
+    {
+      "_id": "60d5ec49f1a2c82d88c2e1b1",
+      "jobId": {
+        "_id": "6a70c710db655c471979cb47",
+        "title": "Backend Node.js Developer",
+        "company": "Tech Corp"
+      },
+      "resumePath": "uploads/1712345678901-resume.pdf",
+      "submittedAt": "2026-04-10T12:30:00.000Z"
+    }
+  ]
 
 ## Postman Collection
 A pre-configured Postman Collection is provided inside the project:
